@@ -1,0 +1,20 @@
+build/**
+build-coverage/**
+build-cppcheck/**
+build-test/**
+build-qa-clang/**
+build-qa-gnu/**
+build-docs/**
+build-production-clang/**
+build-production-gnu/**
+build-ir-clang/
+build-ir-gnu/**
+artifacts/**
+# Coverage artifacts
+*.gcda
+*.gcno
+*.gcov
+*.o
+
+scripts/__pycache__/**
+home/**

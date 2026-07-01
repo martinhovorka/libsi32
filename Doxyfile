@@ -1,0 +1,211 @@
+# Doxyfile 1.9.8
+# libsi32 -- Safe 32-bit Signed Integer Library
+# Configuration for safety-critical documentation generation
+
+#---------------------------------------------------------------------------
+# Project related configuration options
+#---------------------------------------------------------------------------
+
+PROJECT_NAME           = "libsi32"
+PROJECT_NUMBER         = "1.0.0"
+PROJECT_BRIEF          = "Safe, deterministic 32-bit signed integer operations for safety-critical systems"
+PROJECT_LOGO           =
+OUTPUT_DIRECTORY       = artifacts/doxygen
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = NO
+OUTPUT_LANGUAGE        = English
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+ALWAYS_DETAILED_SEC    = YES
+FULL_PATH_NAMES        = NO
+STRIP_FROM_PATH        = .
+SHORT_NAMES            = NO
+JAVADOC_AUTOBRIEF      = NO
+MULTILINE_CPP_IS_BRIEF = NO
+INHERIT_DOCS           = YES
+SEPARATE_MEMBER_PAGES  = YES
+TAB_SIZE               = 4
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 6
+AUTOLINK_SUPPORT       = YES
+TYPEDEF_HIDES_STRUCT   = YES
+ALIASES               += test="\\par Test Case: "
+ALIASES               += req{1}="<b>Requirement:</b> <a href=\"srs_page.html#\1\">\1</a>"
+ALIASES               += verify="\\par Verification: "
+ALIASES               += precondition="\\par Precondition: "
+ALIASES               += action="\\par Action: "
+ALIASES               += expected="\\par Expected: "
+ALIASES               += safety="\\par Safety: "
+ALIASES               += standard="\\par Standard: "
+ALIASES               += S="Sec."
+ALIASES               += mcdc="\\par MC/DC: "
+
+#---------------------------------------------------------------------------
+# Build related configuration options
+#---------------------------------------------------------------------------
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = YES
+EXTRACT_ANON_NSPACES   = YES
+RESOLVE_UNNAMED_PARAMS = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+HIDE_IN_BODY_DOCS      = NO
+INTERNAL_DOCS          = YES
+CASE_SENSE_NAMES       = YES
+HIDE_SCOPE_NAMES       = NO
+SHOW_INCLUDE_FILES     = YES
+SHOW_GROUPED_MEMB_INC  = YES
+INLINE_INFO            = YES
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = NO
+SORT_MEMBERS_CTORS_1ST = NO
+SORT_GROUP_NAMES       = YES
+SORT_BY_SCOPE_NAME     = NO
+GENERATE_TODOLIST      = YES
+GENERATE_TESTLIST      = YES
+GENERATE_BUGLIST       = YES
+GENERATE_DEPRECATEDLIST= YES
+MAX_INITIALIZER_LINES  = 0
+SHOW_USED_FILES        = YES
+SHOW_FILES             = YES
+
+#---------------------------------------------------------------------------
+# Configuration options related to warning and progress messages
+#---------------------------------------------------------------------------
+
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_AS_ERROR          = YES
+WARN_FORMAT            = "$file:$line: warning: $text"
+WARN_LOGFILE           = artifacts/doxygen_warnings.log
+
+#---------------------------------------------------------------------------
+# Configuration options related to the input files
+#---------------------------------------------------------------------------
+
+INPUT                  = si32.h \
+                         README.md \
+                         si32 \
+                         src \
+                         tests \
+                         docs/DOCS-INDEX.md \
+                         docs/SRS-LIBSI32-001_System-Requirements-Specification.md \
+                         docs/API-LIBSI32-001_Complete-Function-Reference.md \
+                         docs/CCM-LIBSI32-001_CERT-CWE-Compliance-Mapping.md \
+                         docs/FAA-LIBSI32-001_Function-Attribute-Audit.md \
+                         docs/ISM-LIBSI32-001_Integration-Safety-Manual.md \
+                         docs/MVR-LIBSI32-001_MISRA-Violation-Summary.md \
+                         docs/SVE-LIBSI32-001_System-Verification-Evidence.md \
+                         docs/TTM-LIBSI32-001_Test-Traceability-Matrix.md \
+                         docs/IRR-LIBSI32-001_Independent-Review-Report.md
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.h \
+                         *.c
+RECURSIVE              = YES
+EXCLUDE                =
+EXCLUDE_SYMLINKS       = NO
+EXCLUDE_PATTERNS       = */build-*
+EXAMPLE_PATH           =
+IMAGE_PATH             =
+INPUT_FILTER           =
+FILTER_PATTERNS        =
+FILTER_SOURCE_FILES    = NO
+
+#---------------------------------------------------------------------------
+# Configuration options related to source browsing
+#---------------------------------------------------------------------------
+
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+USE_HTAGS              = NO
+VERBATIM_HEADERS       = YES
+
+#---------------------------------------------------------------------------
+# Configuration options related to the alphabetical class index
+#---------------------------------------------------------------------------
+
+ALPHABETICAL_INDEX     = YES
+
+#---------------------------------------------------------------------------
+# Configuration options related to the HTML output
+#---------------------------------------------------------------------------
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE        = AUTO_LIGHT
+HTML_DYNAMIC_SECTIONS  = YES
+HTML_INDEX_NUM_ENTRIES = 100
+GENERATE_TREEVIEW      = YES
+TREEVIEW_WIDTH         = 250
+EXT_LINKS_IN_WINDOW    = NO
+OBFUSCATE_EMAILS       = YES
+SEARCHENGINE           = YES
+
+#---------------------------------------------------------------------------
+# Configuration options related to the LaTeX output
+#---------------------------------------------------------------------------
+
+GENERATE_LATEX         = YES
+
+#---------------------------------------------------------------------------
+# Configuration options related to the XML output
+#---------------------------------------------------------------------------
+
+GENERATE_XML           = YES
+XML_OUTPUT             = xml
+
+#---------------------------------------------------------------------------
+# Configuration options related to the tag files
+#---------------------------------------------------------------------------
+
+GENERATE_TAGFILE       = artifacts/doxygen/libsi32.tag
+
+#---------------------------------------------------------------------------
+# Configuration options related to the preprocessor
+#---------------------------------------------------------------------------
+
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = . \
+                         si32
+STRIP_FROM_INC_PATH    = . \
+                         si32
+INCLUDE_FILE_PATTERNS  = *.h
+PREDEFINED             = SI32_ATTR_CONST= \
+                         SI32_ATTR_PURE= \
+                         SI32_ATTR_RETURNS_NONNULL= \
+                         SI32_ATTR_RETURNS_CONST_NONNULL= \
+                         SI32_ATTR_NONNULL(x)= \
+                         SI32_ATTR_WARN_UNUSED_RESULT=
+
+#---------------------------------------------------------------------------
+# Configuration options related to the dot tool
+#---------------------------------------------------------------------------
+
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+GROUP_GRAPHS           = YES
+DIRECTORY_GRAPH        = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_NUM_THREADS        = 0
+DOT_GRAPH_MAX_NODES    = 1000
